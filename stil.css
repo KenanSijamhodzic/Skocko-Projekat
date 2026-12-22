@@ -1,0 +1,481 @@
+/* Boje za svijetlu i tamnu temu */
+:root {
+    --pozadina: #f6f5ff;
+    --tacke: #dedaf3;
+    --papir: #ffffff;
+    --tekst: #241d44;
+    --opis: #615c78;
+    --linija: #e6e3f2;
+    --okvir: #292045;
+    --ljubicasta: #6742e8;
+    --izbor: #eeeaff;
+    --dugme: #6844eb;
+    --prelaz: #5533d0;
+    --bijela: #ffffff;
+    --sjena: #28204a;
+    --fokus: #1469ce;
+    --greska: #bb2946;
+    --zeleno: #cbf8e5;
+    --zuto: #ffecaf;
+    --tinta: #241d44;
+    --maska: #1c153c88;
+    --prozirno: transparent;
+}
+
+:root.tamna {
+    --pozadina: #201c32;
+    --tacke: #39324c;
+    --papir: #302a47;
+    --tekst: #f8f7ff;
+    --opis: #d2cce4;
+    --linija: #4f466a;
+    --okvir: #b9aed8;
+    --ljubicasta: #c0acff;
+    --izbor: #4b397b;
+    --sjena: #120d25;
+    --fokus: #ffdc65;
+    --greska: #ff94a8;
+}
+
+/* Zajednička pravila */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--pozadina);
+    background-image: radial-gradient(var(--tacke) 1.1px, var(--prozirno) 1.1px);
+    background-size: 22px 22px;
+    color: var(--tekst);
+    font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2, p {
+    margin: 0;
+}
+
+h1, h2 {
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+}
+
+button, input, label {
+    font: inherit;
+    color: inherit;
+}
+
+button, .izbor label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 2px solid var(--linija);
+    border-radius: 13px;
+    background: var(--papir);
+    font-weight: 700;
+}
+
+button:hover, .izbor label:hover, #unos:hover {
+    background: var(--izbor);
+    border-color: var(--ljubicasta);
+}
+
+button:focus-visible, #unos:focus, input:focus-visible + label {
+    outline: 3px solid var(--fokus);
+    outline-offset: 3px;
+}
+
+button:active {
+    transform: translateY(2px);
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.65;
+}
+
+.ikona, .glavno img {
+    width: 22px;
+    height: 22px;
+}
+
+.tamna .ikona {
+    filter: brightness(0) invert(1);
+}
+
+/* Zaglavlje i rekord */
+header, nav, h1, footer, .sazetak, .stanje {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+header {
+    width: min(1120px, 92%);
+    margin: auto;
+    padding: 25px 0;
+    justify-content: space-between;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h1 img {
+    width: 47px;
+}
+
+nav button {
+    border-color: var(--okvir);
+    box-shadow: 0 2px var(--sjena);
+    font-size: 0.94rem;
+}
+
+#tema {
+    width: 46px;
+    padding: 0;
+}
+
+#sunce, .tamna #mjesec {
+    display: none;
+}
+
+.tamna #sunce {
+    display: block;
+}
+
+footer {
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 24px 12px;
+    color: var(--opis);
+    font-weight: 600;
+    font-size: 0.94rem;
+}
+
+footer strong {
+    color: var(--tekst);
+}
+
+/* Naslov i postavke */
+main {
+    width: min(94%, 990px);
+    margin: 2vh auto 0;
+    text-align: center;
+}
+
+#pocetak {
+    max-width: 570px;
+    margin: auto;
+}
+
+.ekipa {
+    display: block;
+    width: min(95%, 390px);
+    margin: 0 auto 12px;
+}
+
+#pocetak h2 {
+    font-size: clamp(1.56rem, 5.5vw, 2.95rem);
+    margin-bottom: 26px;
+}
+
+h2 span {
+    color: var(--ljubicasta);
+}
+
+.kartica, dialog {
+    background: var(--papir);
+    color: var(--tekst);
+    padding: 28px 32px 30px;
+    border: 2.5px solid var(--okvir);
+    border-radius: 26px;
+    box-shadow: 0 5px var(--sjena);
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 15px 0;
+    border: 0;
+    border-bottom: 1px solid var(--linija);
+}
+
+fieldset:first-child {
+    padding-top: 0;
+}
+
+legend {
+    float: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    height: 46px;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.izbor {
+    display: flex;
+    width: 52%;
+    margin-left: auto;
+    gap: 8px;
+}
+
+/* Polje je dostupno tastaturi, a njegovu oznaku prikazujemo kao dugme. */
+.izbor input {
+    position: absolute;
+    opacity: 0;
+}
+
+.izbor label {
+    flex: 1;
+    padding: 0 3px;
+    color: var(--opis);
+}
+
+input:checked + label {
+    background: var(--izbor);
+    border-color: var(--ljubicasta);
+    color: var(--ljubicasta);
+}
+
+.sazetak {
+    margin: 19px 0;
+    justify-content: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.94rem;
+}
+
+#najava {
+    padding-right: 16px;
+    margin-right: 9px;
+    border-right: 2px solid var(--linija);
+}
+
+.glavno {
+    width: 100%;
+    min-height: 58px;
+    background: var(--dugme);
+    color: var(--bijela);
+    box-shadow: 0 4px var(--sjena);
+    border: 2px solid var(--okvir);
+    border-radius: 15px;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.glavno:hover {
+    background: var(--prelaz);
+    border-color: var(--okvir);
+}
+
+.glavno:active {
+    box-shadow: 0 2px var(--sjena);
+}
+
+/* Partija i tastatura */
+#partija {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 25px;
+    margin-top: 6vh;
+}
+
+#partija[hidden] {
+    display: none;
+}
+
+h2 {
+    font-size: 1.8rem;
+}
+
+.stanje {
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+#sat {
+    min-width: 80px;
+    padding: 6px;
+    border-radius: 10px;
+    background: var(--izbor);
+    color: var(--ljubicasta);
+    font-size: 1.3rem;
+}
+
+#sat.hitno {
+    background: var(--greska);
+    color: var(--papir);
+}
+
+#uslov, #prazno, #kraj p {
+    display: block;
+    margin-top: 12px;
+    color: var(--opis);
+}
+
+#prazno[hidden] {
+    display: none;
+}
+
+.polje {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+#unos, #rjesenje {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.25em;
+}
+
+#unos {
+    background: var(--pozadina);
+    border: 2px solid var(--okvir);
+    border-radius: 12px;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+    padding: 6px;
+}
+
+#poruka {
+    margin: 7px 0;
+    min-height: 22px;
+    color: var(--greska);
+    font-size: 0.94rem;
+    font-weight: 600;
+}
+
+#poruka.rezultat {
+    color: var(--ljubicasta);
+}
+
+#tastatura {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+#tastatura button {
+    font-size: 1.2rem;
+    padding: 0;
+    box-shadow: 0 2px var(--linija);
+}
+
+#joker {
+    width: 100%;
+    margin-top: 18px;
+}
+
+#kraj .ekipa {
+    max-width: 265px;
+}
+
+#kraj button {
+    margin-top: 24px;
+}
+
+/* Historija i prozori */
+table {
+    margin: 18px 0;
+    width: 100%;
+    border-collapse: collapse;
+    font-weight: 700;
+}
+
+th, td {
+    border-bottom: 1px solid var(--linija);
+    padding: 9px 3px;
+}
+
+th, td:first-child {
+    color: var(--opis);
+    font-size: 0.88rem;
+}
+
+th:nth-child(3), th:nth-child(4) {
+    background: var(--zeleno);
+    color: var(--tinta);
+}
+
+th:nth-child(4) {
+    background: var(--zuto);
+}
+
+dialog {
+    width: min(92%, 480px);
+    max-height: 90vh;
+}
+
+dialog::backdrop {
+    background: var(--maska);
+}
+
+dialog p {
+    margin: 16px 0;
+}
+
+#statistika b {
+    float: right;
+    color: var(--ljubicasta);
+}
+
+#historija button {
+    width: 100%;
+    letter-spacing: 0.15em;
+}
+
+/* Manji ekrani */
+@media (max-height: 790px) {
+    fieldset { padding: 10px 0; }
+    header { padding: 15px 0; }
+    main { margin-top: 0; }
+    .ekipa { max-width: 310px; }
+    #pocetak h2 { margin-bottom: 18px; }
+    #partija { margin-top: 2vh; }
+}
+
+@media (max-width: 860px) {
+    #partija {
+        grid-template-columns: 100%;
+        max-width: 510px;
+        margin: 15px auto;
+    }
+}
+
+@media (max-width: 620px) {
+    header { padding: 16px 0; }
+    h1 { font-size: 1.45rem; gap: 4px; }
+    h1 img { width: 35px; }
+    nav { gap: 6px; }
+    nav span { display: none; }
+    nav button, #tema { width: 44px; padding: 0; }
+    .kartica, dialog { padding: 18px 15px 22px; border-radius: 20px; }
+    .ekipa { max-width: 300px; }
+    #pocetak h2 { margin-bottom: 18px; font-size: 8vw; }
+    fieldset { padding: 10px 0; }
+    legend { float: none; height: auto; font-size: 1rem; margin-bottom: 7px; }
+    .izbor { width: 100%; }
+    .sazetak { font-size: 0.86rem; margin: 14px 0; gap: 4px; }
+    #najava { padding-right: 8px; margin-right: 2px; }
+    h2 { font-size: 1.5rem; }
+    .stanje { margin-bottom: 12px; }
+    #pregled { padding: 18px 8px; }
+    th, td { font-size: 0.88rem; }
+    #tastatura { gap: 6px; }
+    .glavno { min-height: 52px; }
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Skočko sa ciframa</title>
+    <link rel="icon" href="slike/logo.png">
+    <link rel="stylesheet" href="stil.css">
+    <script src="igra.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1><img src="slike/logo.png" alt="">Skočko</h1>
+        <nav aria-label="Opcije igre">
+            <button id="pomoc" type="button" aria-label="Kako igrati?">
+                <img class="ikona" src="slike/pravila.png" alt=""><span>Kako igrati?</span>
+            </button>
+            <button id="rezultati" type="button" aria-label="Statistika">
+                <img class="ikona" src="slike/statistika.png" alt=""><span>Statistika</span>
+            </button>
+            <button id="tema" type="button" aria-label="Tamna tema" aria-pressed="false">
+                <img class="ikona" id="mjesec" src="slike/tema.png" alt="">
+                <img class="ikona" id="sunce" src="slike/sunce.png" alt="">
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="pocetak">
+            <img class="ekipa" src="slike/ekipa.png" alt="">
+            <h2>Pogodi <span>kombinaciju!</span></h2>
+
+            <form id="postavke" class="kartica">
+                <fieldset>
+                    <legend><img class="ikona" src="slike/broj.png" alt="">Broj cifara</legend>
+                    <div class="izbor">
+                        <input type="radio" name="duzina" id="cetiri" value="4" checked>
+                        <label for="cetiri">4 cifre</label>
+                        <input type="radio" name="duzina" id="pet" value="5">
+                        <label for="pet">5 cifara</label>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend><img class="ikona" src="slike/ponavljanje.png" alt="">Ponavljanje cifara</legend>
+                    <div class="izbor">
+                        <input type="radio" name="ponavljanje" id="ne" value="ne" checked>
+                        <label for="ne">Ne</label>
+                        <input type="radio" name="ponavljanje" id="da" value="da">
+                        <label for="da">Da</label>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend><img class="ikona" src="slike/vrijeme.png" alt="">Vrijeme po potezu</legend>
+                    <div class="izbor">
+                        <input type="radio" name="vrijeme" id="kratko" value="15">
+                        <label for="kratko">15 s</label>
+                        <input type="radio" name="vrijeme" id="srednje" value="30" checked>
+                        <label for="srednje">30 s</label>
+                        <input type="radio" name="vrijeme" id="dugo" value="45">
+                        <label for="dugo">45 s</label>
+                    </div>
+                </fieldset>
+                <p class="sazetak" aria-live="polite">
+                    <img class="ikona" src="slike/pokusaji.png" alt="">
+                    <span id="najava"></span>
+                    <img class="ikona" src="slike/joker.png" alt="">
+                    <span>1 joker (+10 s)</span>
+                </p>
+                <button class="glavno" type="submit">
+                    <img src="slike/igraj.png" alt="">Započni igru
+                </button>
+            </form>
+        </section>
+
+        <div id="partija" hidden>
+            <section class="kartica" id="igra">
+                <div class="stanje">
+                    <span>Iskorišteno <strong id="brojac"></strong></span>
+                    <strong id="sat"></strong>
+                </div>
+                <h2>Pogodi kombinaciju!</h2>
+                <form id="potez">
+                    <label for="unos" id="uslov"></label>
+                    <div class="polje">
+                        <input type="text" id="unos" inputmode="numeric" autocomplete="off" aria-describedby="poruka">
+                        <button type="button" id="obrisi" aria-label="Obriši zadnju cifru">
+                            <img class="ikona" src="slike/obrisi.png" alt="">
+                        </button>
+                    </div>
+                    <p id="poruka" role="status"></p>
+                    <div id="tastatura"></div>
+                    <button type="submit" class="glavno">Provjeri</button>
+                    <button type="button" id="joker">
+                        <img class="ikona" src="slike/joker.png" alt="">
+                        <span id="opisJokera"></span>
+                    </button>
+                </form>
+            </section>
+
+            <section class="kartica" id="kraj" hidden>
+                <img class="ekipa" src="slike/ekipa.png" alt="">
+                <h2 id="ishod">Ishod partije</h2>
+                <p>Tajna kombinacija</p>
+                <strong id="rjesenje"></strong>
+                <p id="trajanje"></p>
+                <button class="glavno" type="button" id="ponovo">Nova partija</button>
+            </section>
+
+            <section class="kartica" id="pregled">
+                <h2>Historija pokušaja</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Br.</th>
+                            <th>Pokušaj</th>
+                            <th>Na mjestu</th>
+                            <th>Van mjesta</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historija"></tbody>
+                </table>
+                <p id="prazno">Ovdje ćeš vidjeti rezultate svojih pokušaja.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <img class="ikona" src="slike/rekord.png" alt="">
+        Najbolji rezultat (najmanje pokušaja): <strong id="rekord">—</strong>
+    </footer>
+
+    <dialog id="pravila" aria-labelledby="upute">
+        <h2 id="upute">Kako igrati?</h2>
+        <p>Pogodi tajnu kombinaciju od 4 ili 5 cifara. Nula može biti prva. Odaberi smiju li se cifre ponavljati.</p>
+        <p>Upiši sve cifre pa pritisni Enter ili dugme „Provjeri“. Pogrešan format ne troši pokušaj.</p>
+        <p>Klikni na raniji pokušaj u historiji da ga ponovo upišeš i prepraviš.</p>
+        <p><b>Na mjestu</b> znači da je cifra tačna i na pravom mjestu. <b>Van mjesta</b> znači da je ima u kombinaciji, ali na drugom mjestu.</p>
+        <p>Ako je tajna <b>1223</b>, a upišeš <b>2222</b>, imaš 2 na mjestu i 0 van mjesta. Svaku dvojku računamo samo jednom.</p>
+        <p>Broj pokušaja zavisi od težine, od 8 do 11. Pet cifara i dozvoljeno ponavljanje daju više pokušaja.</p>
+        <p>Kad vrijeme istekne, gubiš pokušaj. Joker jednom po partiji dodaje 10 sekundi. Vrijeme teče i dok čitaš pravila.</p>
+        <form method="dialog"><button class="glavno" type="submit">Razumijem</button></form>
+    </dialog>
+
+    <dialog id="statistika" aria-labelledby="naslovStatistike">
+        <h2 id="naslovStatistike">Statistika</h2>
+        <p>Pobjede <b id="pobjede"></b></p>
+        <p>Porazi <b id="porazi"></b></p>
+        <p>Uspješnost <b id="procenat"></b></p>
+        <p>Uzastopne pobjede <b id="niz"></b></p>
+        <p>Najbolji rezultat je pobjeda s najmanje iskorištenih pokušaja.</p>
+        <p id="upozorenje" hidden>Preglednik je blokirao spremanje. Rezultati vrijede samo dok je ova stranica otvorena.</p>
+        <form method="dialog"><button class="glavno" type="submit">Zatvori</button></form>
+    </dialog>
+</body>
+</html>
