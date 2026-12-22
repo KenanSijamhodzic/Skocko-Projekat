@@ -1,0 +1,6 @@
+1. Igrač može mijenjati svijetlu i tamnu temu tokom igre.
+2. Statistika prikazuje broj pobjeda, poraza i procenat uspješnosti.
+3. Igra pamti niz uzastopnih pobjeda i prekida ga nakon poraza.
+4. Sat mijenja boju u posljednjih pet sekundi svakog poteza.
+5. Ekranska tastatura omogućava unos cifara i brisanje zadnje cifre mišem ili dodirom.
+6. Klik ili Enter na pokušaj u historiji ponovo ga upisuje u polje za unos, da se lakše prepravi.
